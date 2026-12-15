@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "order": 1,
+    "name": "서연",
+    "title": "모퉁이 카페",
+    "sub": "서연과의 이야기",
+    "blurb": "23살 · 카페 바리스타 · 털털한 소꿉친구",
+    "log_title": "모퉁이 카페 · 서연과의 대화 기록",
+    "opening": "어, 왔어? 마침 한가했는데 잘됐다. 앉아 봐, 뭐 마실래?",
+    "fallback_opening": "어, 왔어? 오늘은 뭐 마실래?",
+    "save_key": "vn-v4-seoyeon",
+    "rig": "rig.json",
+    "portrait": "seoyeon_smile.webp",
+    "sprites": {
+      "neutral": "seoyeon_neutral.webp",
+      "smile": "seoyeon_smile.webp",
+      "shy": "seoyeon_shy.webp",
+      "pout": "seoyeon_pout.webp",
+      "surprised": "seoyeon_surprised.webp",
+      "sad": "seoyeon_sad.webp"
+    },
+    "bg": {
+      "day": "bg_cafe_day.jpg",
+      "night": "bg_cafe_night.jpg",
+      "rain": "bg_cafe_rain.jpg",
+      "alley": "bg_alley_evening.jpg",
+      "sea": "bg_seaside.jpg",
+      "back": "bg_cafe_back.jpg",
+      "closed": "bg_cafe_closed.jpg"
+    },
+    "title_bg": "alley",
+    "lover_bg": "sea",
+    "endings": {
+      "success": [
+        "고백 성공",
+        "서연이 고백을 받아줬어요. 오늘부터 1일.",
+        "end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "rejected": [
+        "너무 서둘렀어",
+        "서연은 아직 마음의 준비가 안 됐어요.",
+        "end_rejected.jpg",
+        "이어서 하기"
+      ],
+      "distant": [
+        "멀어진 사이",
+        "서연과의 사이가 많이 어색해졌어요.",
+        "end_distant.jpg",
+        "이어서 하기"
+      ],
+      "good": [
+        "모퉁이의 새 사장님",
+        "서연은 카페를 이어받았고, 창가 자리 하나는 언제나 당신 몫입니다. 오늘부터 1일.",
+        "end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "normal": [
+        "새로운 시작",
+        "'모퉁이'는 문을 닫았지만, 서연은 다른 카페에서 다시 커피를 내립니다. 당신과 함께.",
+        "end_normal.jpg",
+        "연인으로 계속하기"
+      ],
+      "crossed": [
+        "엇갈린 마음",
+        "서연은 부산으로 떠났습니다. 힘들던 날에 곁에 있어 줬다면 달랐을지도 모릅니다.",
+        "end_crossed.jpg",
+        ""
+      ]
+    },
+    "success_start": [
+      "…바보야, 왜 이제 말해. 나도",
+      "…진짜지? 나도 너",
+      "…응. 나도 너 좋아해."
+    ],
+    "bgm": {
+      "day": "bgm_seoyeon_day.mp3",
+      "rain": "bgm_seoyeon_rain.mp3",
+      "night": "bgm_seoyeon_night.mp3",
+      "alley": "bgm_seoyeon_alley.mp3",
+      "sea": "bgm_seoyeon_sea.mp3",
+      "title": "bgm_title.mp3",
+      "success": "bgm_end_success.mp3",
+      "rejected": "bgm_end_sad.mp3",
+      "distant": "bgm_end_sad.mp3",
+      "back": "bgm_seoyeon_day.mp3",
+      "closed": "bgm_story_tense.mp3",
+      "good": "bgm_end_success.mp3",
+      "normal": "bgm_end_success.mp3",
+      "crossed": "bgm_end_sad.mp3"
+    },
+    "story_total": 10,
+    "reconcile_start": [
+      "…나도 좀 심했어.",
+      "…알았어. 나도"
+    ],
+    "sulk_open": [
+      "…왔어.",
+      "…어, 왔네."
+    ],
+    "sulk_cue": "(서연은 아직 화가 안 풀려서, 웃지 않고 시큰둥하게 한마디만 한다)",
+    "outfits": [
+      {
+        "id": "base",
+        "desc": "크림색 꽈배기 니트 위에 초록 앞치마",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day",
+          "night"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ]
+      },
+      {
+        "id": "work_stripe",
+        "desc": "남색 줄무늬 긴팔 티셔츠 위에 초록 앞치마",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "rig_body_work_stripe.webp",
+        "x": 154,
+        "y": 99,
+        "w": 692,
+        "h": 1437
+      },
+      {
+        "id": "work_hoodie",
+        "desc": "회색 후드티 위에 초록 앞치마",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "rain",
+          "night"
+        ],
+        "mood": [
+          "low"
+        ],
+        "src": "rig_body_work_hoodie.webp",
+        "x": 153,
+        "y": 270,
+        "w": 692,
+        "h": 1266
+      },
+      {
+        "id": "work_blouse",
+        "desc": "하얀 반팔 블라우스 위에 초록 앞치마",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "rig_body_work_blouse.webp",
+        "x": 154,
+        "y": 181,
+        "w": 694,
+        "h": 1355
+      },
+      {
+        "id": "date_dress",
+        "desc": "하늘색 원피스에 얇은 하얀 카디건",
+        "occ": [
+          "date",
+          "casual"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "rig_body_date_dress.webp",
+        "x": 155,
+        "y": 35,
+        "w": 694,
+        "h": 1501
+      },
+      {
+        "id": "date_coat",
+        "desc": "베이지 트렌치코트에 크림색 터틀넥과 청바지",
+        "occ": [
+          "date",
+          "casual"
+        ],
+        "weather": [
+          "rain",
+          "night"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ],
+        "src": "rig_body_date_coat.webp",
+        "x": 156,
+        "y": 270,
+        "w": 695,
+        "h": 1266
+      }
+    ]
+  },
+  "start_affection": 10,
+  "stages": [
+    {
+      "name": "친구",
+      "min": 0
+    },
+    {
+      "name": "썸",
+      "min": 35,
+      "gate": "listened",
+      "hint": "서연에게 말 못 한 사정이 있는 것 같다. 며칠 더 곁에 있으면 털어놓을지도 모른다."
+    },
+    {
+      "name": "고백",
+      "min": 65,
+      "gate": "dated",
+      "hint": "카페 밖에서 따로 만나자고 해 보자. 데이트를 한 번 하고 나면 달라질 것 같다."
+    }
+  ],
+  "lover_stage": "연인",
+  "confess_min_affection": 85,
+  "rejected_penalty": 8,
+  "points": {
+    "3": 2,
+    "2": 2,
+    "1": 1,
+    "0": 0,
+    "-1": -1,
+    "-2": -2,
+    "-3": -4
+  },
+  "day_cap": 6,
+  "turns_per_day": 9,
+  "situations": [
+    {
+      "bg": "day",
+      "note": "한가한 평일 오후. 손님이 거의 없어서 서연이 카운터에서 여유를 부리고 있다.",
+      "open": [
+        "어, 왔어? 마침 한가했는데",
+        "야, 딱 좋을 때 왔다.",
+        ""
+      ]
+    },
+    {
+      "bg": "rain",
+      "note": "비가 와서 카페가 조용하다. 서연은 비 오는 날을 좋아해서 기분이 좋다.",
+      "open": [
+        "비 오는데 왔어?",
+        "오늘 빗소리 좋지 않아?",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "마감 직전. 서연은 의자를 올리며 가게를 정리하는 중이다.",
+      "open": [
+        "아, 지금 마감 중인데",
+        "딱 맞춰 왔네. 의자",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "주말이라 한바탕 바빴다가 이제 막 한숨 돌린 참이다.",
+      "open": [
+        "휴, 이제 좀 살겠다.",
+        "와, 오늘 진짜 정신없었어.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "늦은 저녁. 서연이 오늘따라 조금 지쳐 보인다.",
+      "open": [
+        "어… 왔어? 나 오늘 좀",
+        "하아, 오늘은 진짜",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "아침 일찍 문을 연 시간. 길고양이 치즈가 가게 앞에 와 있다.",
+      "open": [
+        "쉿, 조용히 들어와. 치즈",
+        "일찍 왔네? 치즈도",
+        ""
+      ]
+    }
+  ],
+  "date_situations": [
+    {
+      "bg": "alley",
+      "note": "약속한 날. 서연이 쉬는 날이라 카페 앞 골목에서 만나 같이 걷는다. 앞치마 대신 평소 옷차림이다.",
+      "open": [
+        "왔어? 나 사실 좀 일찍",
+        "앞치마 안 한 거 처음 보지?",
+        ""
+      ]
+    },
+    {
+      "bg": "sea",
+      "note": "약속한 날. 둘이서 바닷가까지 나왔다. 서연은 들떠 있지만 티를 안 내려고 한다.",
+      "open": [
+        "와, 바다다!",
+        "바람 좋다. 여기",
+        ""
+      ]
+    }
+  ],
+  "lover_situations": [
+    {
+      "bg": "sea",
+      "note": "사귄 뒤의 어느 쉬는 날. 둘이서 바닷가를 걷는다.",
+      "open": [
+        "손 줘 봐.",
+        "여기 오길 잘했다.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "마감 뒤의 카페. 불을 반쯤 끄고 둘만 남아 있다.",
+      "open": [
+        "불 반만 켜 놨어.",
+        "오늘 고생했지?",
+        ""
+      ]
+    },
+    {
+      "bg": "alley",
+      "note": "퇴근길. 골목을 나란히 걸으며 집까지 바래다주는 중이다.",
+      "open": [
+        "천천히 걷자.",
+        "오늘은 좀 돌아서 갈까?",
+        ""
+      ]
+    }
+  ],
+  "confession_pattern": "(널|너를|네가|니가|너|서연이|서연)[을를가이]? ?(진짜 |정말 |많이 |계속 )?(좋아해|좋아한다(?![고는면니])|사랑해|좋아하는 것 같아|좋아하게 됐)|사귀자|사귈래|사귀어 ?줘|여자친구 ?(해|되어|돼)|고백할게|(네가|니가|너가|서연이) (너무 |정말 |진짜 )?좋아(?![하했한할])",
+  "dislikes": [
+    {
+      "pattern": "(가게|카페|커피|모퉁이|라[테떼]).{0,14}(망하|망할|망했|접어|접지|때려치|그만둬|별로|맛없|돈.{0,3}안 ?[되돼]|구리|후지|한심)",
+      "penalty": 4,
+      "toast": "가게를 깎아내리는 말은 서연이 제일 싫어한다",
+      "max_rating": 1
+    }
+  ]
+}

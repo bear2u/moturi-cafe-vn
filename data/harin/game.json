@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "name": "하린",
+    "log_title": "클라이밍 센터 홀드 · 하린과의 대화 기록",
+    "sub": "하린과의 이야기",
+    "save_key": "vn-v4-harin",
+    "rig": "harin_rig.json",
+    "portrait": "harin_neutral.webp",
+    "sprites": {
+      "neutral": "harin_neutral.webp"
+    },
+    "bg": {
+      "day": "harin_bg_day.jpg",
+      "rain": "harin_bg_rain.jpg",
+      "night": "harin_bg_night.jpg",
+      "date": "harin_bg_date.jpg",
+      "wall": "harin_bg_wall.jpg",
+      "comp": "harin_bg_comp.jpg"
+    },
+    "title_bg": "date",
+    "lover_bg": "date",
+    "endings": {
+      "success": [
+        "고백 성공",
+        "하린이 고백을 받아줬어요. 오늘부터 1일.",
+        "harin_end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "rejected": [
+        "너무 서둘렀어",
+        "하린은 아직 마음의 준비가 안 됐어요.",
+        "harin_end_rejected.jpg",
+        "이어서 하기"
+      ],
+      "distant": [
+        "멀어진 사이",
+        "하린과의 사이가 많이 어색해졌어요.",
+        "harin_end_distant.jpg",
+        "이어서 하기"
+      ],
+      "good": [
+        "다시, 꼭대기에서",
+        "하린은 다시 높은 벽을 오릅니다. 줄 끝에는 언제나 당신이 있습니다. 오늘부터 1일.",
+        "harin_end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "normal": [
+        "오늘의 높이",
+        "하린은 대회 대신 아이들을 가르치기로 했습니다. 수업이 끝나면 당신과 떡볶이를 먹으러 갑니다.",
+        "harin_end_normal.jpg",
+        "연인으로 계속하기"
+      ],
+      "crossed": [
+        "엇갈린 마음",
+        "하린은 센터를 떠났습니다. 떨어지던 순간에 줄이 되어 줬다면 달랐을지도 모릅니다.",
+        "harin_end_crossed.jpg",
+        ""
+      ]
+    },
+    "order": 3,
+    "title": "클라이밍 센터 홀드",
+    "blurb": "24살 · 클라이밍 강사 · 씩씩한 동갑내기",
+    "opening": "어이, 왔어? 오늘은 지각 안 했네. 손목부터 풀어, 바로 붙는다.",
+    "fallback_opening": "어이, 왔어? 몸부터 풀어.",
+    "success_start": [
+      "…좋았어. 아니, 그게 아니라, 나도",
+      "…뭐야, 나도 좋아해.",
+      "…어. 나도 너 좋아해."
+    ],
+    "bgm": {
+      "day": "bgm_harin_day.mp3",
+      "rain": "bgm_harin_rain.mp3",
+      "night": "bgm_harin_night.mp3",
+      "date": "bgm_harin_date.mp3",
+      "title": "bgm_title.mp3",
+      "success": "bgm_end_success.mp3",
+      "rejected": "bgm_end_sad.mp3",
+      "distant": "bgm_end_sad.mp3",
+      "wall": "bgm_harin_night.mp3",
+      "comp": "bgm_harin_day.mp3",
+      "good": "bgm_end_success.mp3",
+      "normal": "bgm_end_success.mp3",
+      "crossed": "bgm_end_sad.mp3"
+    },
+    "story_total": 10,
+    "reconcile_start": [
+      "…나도 말이 심했어.",
+      "…됐어. 나도"
+    ],
+    "sulk_open": [
+      "…왔냐.",
+      "…어, 왔어."
+    ],
+    "sulk_cue": "(하린은 아직 화가 안 풀려서, 퉁명스럽게 한마디만 한다)",
+    "outfits": [
+      {
+        "id": "base",
+        "desc": "주황 트레이닝 재킷에 하얀 티셔츠, 검은 조거 팬츠",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day",
+          "rain"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ]
+      },
+      {
+        "id": "work_tank",
+        "desc": "검은 운동용 민소매 티에 허리에 묶은 회색 재킷",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "harin_rig_body_work_tank.webp",
+        "x": 152,
+        "y": 80,
+        "w": 699,
+        "h": 1456
+      },
+      {
+        "id": "work_hoodie",
+        "desc": "남색 후드티에 검은 조거 팬츠",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "rain",
+          "night"
+        ],
+        "mood": [
+          "low"
+        ],
+        "src": "harin_rig_body_work_hoodie.webp",
+        "x": 151,
+        "y": 77,
+        "w": 698,
+        "h": 1459
+      },
+      {
+        "id": "work_tee",
+        "desc": "청록색 클라이밍 티셔츠에 베이지 클라이밍 바지",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "harin_rig_body_work_tee.webp",
+        "x": 151,
+        "y": 79,
+        "w": 701,
+        "h": 1457
+      },
+      {
+        "id": "date_denim",
+        "desc": "연청 데님 재킷에 줄무늬 티셔츠와 검은 청바지",
+        "occ": [
+          "date",
+          "casual"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "harin_rig_body_date_denim.webp",
+        "x": 152,
+        "y": 77,
+        "w": 696,
+        "h": 1459
+      },
+      {
+        "id": "casual_varsity",
+        "desc": "크림·버건디 야구 점퍼에 회색 후드티와 검은 청바지",
+        "occ": [
+          "date",
+          "casual"
+        ],
+        "weather": [
+          "night",
+          "rain"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ],
+        "src": "harin_rig_body_casual_varsity.webp",
+        "x": 128,
+        "y": 82,
+        "w": 741,
+        "h": 1454
+      }
+    ]
+  },
+  "start_affection": 10,
+  "stages": [
+    {
+      "name": "친구",
+      "min": 0
+    },
+    {
+      "name": "썸",
+      "min": 35,
+      "gate": "listened",
+      "hint": "하린에게 말 못 한 사정이 있는 것 같다. 며칠 더 곁에 있으면 털어놓을지도 모른다."
+    },
+    {
+      "name": "고백",
+      "min": 65,
+      "gate": "dated",
+      "hint": "센터 밖에서 따로 만나자고 해 보자. 데이트를 한 번 하고 나면 달라질 것 같다."
+    }
+  ],
+  "lover_stage": "연인",
+  "confess_min_affection": 85,
+  "rejected_penalty": 8,
+  "points": {
+    "3": 2,
+    "2": 2,
+    "1": 1,
+    "0": 0,
+    "-1": -1,
+    "-2": -2,
+    "-3": -4
+  },
+  "day_cap": 6,
+  "turns_per_day": 9,
+  "situations": [
+    {
+      "bg": "day",
+      "note": "한가한 평일 낮. 회원이 거의 없어서 하린이 혼자 벽에 붙어 새 문제를 만들고 있다.",
+      "open": [
+        "어이, 왔어? 마침 새 문제",
+        "좋았어, 딱 맞춰 왔네.",
+        ""
+      ]
+    },
+    {
+      "bg": "rain",
+      "note": "비가 와서 센터가 한산하다. 하린은 새벽 러닝을 못 뛰어서 몸이 근질근질하다.",
+      "open": [
+        "비 오는데 왔네?",
+        "아, 오늘 러닝도 못 뛰고",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "마감 시간. 하린이 매트를 정리하고 초크 가루를 쓸고 있다.",
+      "open": [
+        "어, 지금 정리 중인데",
+        "딱 맞춰 왔다. 매트",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "주말 단체 수업이 막 끝났다. 하린은 목이 쉬었지만 신이 나 있다.",
+      "open": [
+        "휴, 방금 수업 끝났어.",
+        "와, 오늘 초보반 진짜",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "늦은 저녁. 하린이 오늘따라 말이 없고 손목에 테이프를 감고 있다.",
+      "open": [
+        "어… 왔어? 나 오늘은 좀",
+        "하, 오늘은 진짜",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "아침 일찍 문을 연 시간. 하린은 새벽 러닝을 뛰고 와서 기운이 넘친다.",
+      "open": [
+        "일찍 왔네? 나 방금 러닝",
+        "좋은 아침! 오늘 몸",
+        ""
+      ]
+    }
+  ],
+  "date_situations": [
+    {
+      "bg": "date",
+      "note": "약속한 날. 하린이 쉬는 날이라 한강 러닝 코스에서 만났다. 트레이닝복이 아닌 평소 옷차림이라 어색해한다.",
+      "open": [
+        "왔어? 나 이런 옷 입은 거",
+        "어이, 여기! 오늘은 운동",
+        ""
+      ]
+    },
+    {
+      "bg": "date",
+      "note": "약속한 날. 둘이서 해 질 무렵 강변을 걷고, 끝나면 매운 떡볶이를 먹으러 가기로 했다.",
+      "open": [
+        "와, 노을 봐.",
+        "걷는 것도 나쁘지 않네. 근데",
+        ""
+      ]
+    }
+  ],
+  "lover_situations": [
+    {
+      "bg": "date",
+      "note": "사귄 뒤의 어느 쉬는 날. 둘이서 노을 지는 강변을 걷는다.",
+      "open": [
+        "손 줘 봐.",
+        "오늘은 안 뛰고 걷자.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "마감 뒤의 센터. 불을 반쯤 끄고 둘만 남아 매트에 앉아 있다.",
+      "open": [
+        "불 반만 켜 놨어.",
+        "오늘 수고했어.",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "이른 아침의 센터. 둘이 같이 새벽 러닝을 뛰고 막 들어왔다.",
+      "open": [
+        "헉, 너 오늘 잘 뛰던데?",
+        "물 마셔. 자, 여기.",
+        ""
+      ]
+    }
+  ],
+  "confession_pattern": "(널|너를|네가|니가|너|하린이|하린)[을를가이]? ?(진짜 |정말 |많이 |계속 )?(좋아해|좋아한다(?![고는면니])|사랑해|좋아하는 것 같아|좋아하게 됐)|사귀자|사귈래|사귀어 ?줘|여자친구 ?(해|되어|돼)|고백할게|(네가|니가|너가|하린이) (너무 |정말 |진짜 )?좋아(?![하했한할])",
+  "dislikes": [
+    {
+      "pattern": "(불쌍|안됐|안쓰럽|가엾|딱하|어차피 못|못 ?하잖|포기해|그만둬|약해 ?빠|겁쟁이|겁먹)",
+      "penalty": 4,
+      "toast": "동정하거나 얕보는 말은 하린이 제일 싫어한다",
+      "max_rating": 0
+    }
+  ]
+}

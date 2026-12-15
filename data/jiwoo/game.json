@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "name": "지우",
+    "log_title": "밑줄 서점 · 지우와의 대화 기록",
+    "sub": "지우와의 이야기",
+    "save_key": "vn-v4-jiwoo",
+    "rig": "jiwoo_rig.json",
+    "portrait": "jiwoo_neutral.webp",
+    "sprites": {
+      "neutral": "jiwoo_neutral.webp"
+    },
+    "bg": {
+      "day": "jiwoo_bg_day.jpg",
+      "rain": "jiwoo_bg_rain.jpg",
+      "night": "jiwoo_bg_night.jpg",
+      "date": "jiwoo_bg_date.jpg",
+      "storage": "jiwoo_bg_storage.jpg",
+      "reading": "jiwoo_bg_reading.jpg"
+    },
+    "title_bg": "date",
+    "lover_bg": "date",
+    "endings": {
+      "success": [
+        "고백 성공",
+        "지우가 고백을 받아줬어요. 오늘부터 1일.",
+        "jiwoo_end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "rejected": [
+        "너무 서둘렀어",
+        "지우는 아직 마음의 준비가 안 됐어요.",
+        "jiwoo_end_rejected.jpg",
+        "이어서 하기"
+      ],
+      "distant": [
+        "멀어진 사이",
+        "지우와의 사이가 많이 어색해졌어요.",
+        "jiwoo_end_distant.jpg",
+        "이어서 하기"
+      ],
+      "good": [
+        "평생 읽을 밑줄",
+        "서점 '밑줄'은 계속 문을 열고, 방명록 새 페이지의 첫 줄은 당신의 글씨입니다. 오늘부터 1일.",
+        "jiwoo_end_success.jpg",
+        "연인으로 계속하기"
+      ],
+      "normal": [
+        "작은 새 자리",
+        "책장 세 개짜리 작은 서점에서, 지우는 여전히 당신이 고를 책을 미리 꺼내 둡니다.",
+        "jiwoo_end_normal.jpg",
+        "연인으로 계속하기"
+      ],
+      "crossed": [
+        "엇갈린 마음",
+        "지우는 제주로 내려갔습니다. 방명록의 그 페이지에는 밑줄이 그어지지 않았습니다.",
+        "jiwoo_end_crossed.jpg",
+        ""
+      ]
+    },
+    "order": 2,
+    "title": "밑줄 서점",
+    "blurb": "26살 · 독립서점 주인 · 조용한 존댓말 누나",
+    "opening": "아, 오셨네요. 마침 홍차 물 올려 뒀는데… 한 잔 드릴까요?",
+    "fallback_opening": "아, 오셨네요. 오늘은 어떤 책 보러 오셨어요?",
+    "success_start": [
+      "…저도요. 저도",
+      "…네. 저도 좋아해요.",
+      "…정말이죠? 저도, 저도"
+    ],
+    "bgm": {
+      "day": "bgm_jiwoo_day.mp3",
+      "rain": "bgm_jiwoo_rain.mp3",
+      "night": "bgm_jiwoo_night.mp3",
+      "date": "bgm_jiwoo_date.mp3",
+      "title": "bgm_title.mp3",
+      "success": "bgm_end_success.mp3",
+      "rejected": "bgm_end_sad.mp3",
+      "distant": "bgm_end_sad.mp3",
+      "storage": "bgm_jiwoo_night.mp3",
+      "reading": "bgm_story_warm.mp3",
+      "good": "bgm_end_success.mp3",
+      "normal": "bgm_end_success.mp3",
+      "crossed": "bgm_end_sad.mp3"
+    },
+    "story_total": 10,
+    "reconcile_start": [
+      "…저도 죄송해요.",
+      "…아니에요, 저도"
+    ],
+    "sulk_open": [
+      "…오셨어요.",
+      "…어서 오세요."
+    ],
+    "sulk_cue": "(지우는 아직 마음이 상해서, 눈을 피한 채 짧고 조용하게만 대답한다)",
+    "outfits": [
+      {
+        "id": "base",
+        "desc": "베이지 카디건에 하얀 셔츠, 남색 주름치마",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day",
+          "rain"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ]
+      },
+      {
+        "id": "work_vest",
+        "desc": "초록 니트 조끼에 하얀 셔츠, 갈색 코듀로이 롱스커트",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "day"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "jiwoo_rig_body_work_vest.webp",
+        "x": 152,
+        "y": 231,
+        "w": 694,
+        "h": 1305
+      },
+      {
+        "id": "work_turtle",
+        "desc": "넉넉한 회색 터틀넥 스웨터에 남색 롱스커트",
+        "occ": [
+          "work"
+        ],
+        "weather": [
+          "rain",
+          "night"
+        ],
+        "mood": [
+          "low"
+        ],
+        "src": "jiwoo_rig_body_work_turtle.webp",
+        "x": 150,
+        "y": 231,
+        "w": 693,
+        "h": 1305
+      },
+      {
+        "id": "work_dress",
+        "desc": "하얀 둥근 깃이 달린 남색 원피스",
+        "occ": [
+          "work",
+          "casual"
+        ],
+        "weather": [
+          "day",
+          "night"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "jiwoo_rig_body_work_dress.webp",
+        "x": 162,
+        "y": 191,
+        "w": 683,
+        "h": 1345
+      },
+      {
+        "id": "date_floral",
+        "desc": "크림색 블라우스에 연갈색 트렌치코트, 꽃무늬 롱스커트",
+        "occ": [
+          "date"
+        ],
+        "weather": [
+          "day",
+          "rain"
+        ],
+        "mood": [
+          "up"
+        ],
+        "src": "jiwoo_rig_body_date_floral.webp",
+        "x": 152,
+        "y": 52,
+        "w": 692,
+        "h": 1484
+      },
+      {
+        "id": "casual_knit",
+        "desc": "머스터드색 니트에 연청바지",
+        "occ": [
+          "date",
+          "casual"
+        ],
+        "weather": [
+          "day",
+          "night"
+        ],
+        "mood": [
+          "up",
+          "low"
+        ],
+        "src": "jiwoo_rig_body_casual_knit.webp",
+        "x": 152,
+        "y": 10,
+        "w": 694,
+        "h": 1526
+      }
+    ]
+  },
+  "start_affection": 10,
+  "stages": [
+    {
+      "name": "친구",
+      "min": 0
+    },
+    {
+      "name": "썸",
+      "min": 35,
+      "gate": "listened",
+      "hint": "지우에게 말 못 한 걱정이 있는 것 같다. 며칠 더 곁에 있으면 털어놓을지도 모른다."
+    },
+    {
+      "name": "고백",
+      "min": 65,
+      "gate": "dated",
+      "hint": "서점 밖에서 따로 만나자고 해 보자. 데이트를 한 번 하고 나면 달라질 것 같다."
+    }
+  ],
+  "lover_stage": "연인",
+  "confess_min_affection": 85,
+  "rejected_penalty": 8,
+  "points": {
+    "3": 2,
+    "2": 2,
+    "1": 1,
+    "0": 0,
+    "-1": -1,
+    "-2": -2,
+    "-3": -4
+  },
+  "day_cap": 6,
+  "turns_per_day": 9,
+  "situations": [
+    {
+      "bg": "day",
+      "note": "한가한 평일 오후. 손님이 없어서 지우가 카운터에서 책을 읽고 있다. LP가 조용히 돌아간다.",
+      "open": [
+        "아, 오셨네요. 마침",
+        "어서 오세요. 지금 막",
+        ""
+      ]
+    },
+    {
+      "bg": "rain",
+      "note": "비가 와서 서점이 조용하다. 지우는 창가에 홍차를 두고 빗소리를 듣고 있다.",
+      "open": [
+        "비 오는데 오셨네요.",
+        "우산은 저기 두세요.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "문 닫을 시간. 지우는 불을 하나씩 끄며 책을 제자리에 꽂는 중이다.",
+      "open": [
+        "아, 이제 닫으려던 참인데",
+        "딱 맞춰 오셨네요. 불을",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "새 책이 들어온 날. 박스가 쌓여 있어서 지우가 혼자 정리하느라 바쁘다.",
+      "open": [
+        "아, 죄송해요. 오늘 박스가",
+        "오늘 새 책이 들어왔어요.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "늦은 저녁. 지우가 오늘따라 말수가 적고 조금 지쳐 보인다.",
+      "open": [
+        "아… 오셨어요? 저 오늘은 조금",
+        "음… 오늘은 좀",
+        ""
+      ]
+    },
+    {
+      "bg": "day",
+      "note": "아침 일찍 문을 연 시간. 지우가 창가 화분에 물을 주고 있다.",
+      "open": [
+        "일찍 오셨네요. 화분에",
+        "좋은 아침이에요. 아직",
+        ""
+      ]
+    }
+  ],
+  "date_situations": [
+    {
+      "bg": "date",
+      "note": "약속한 날. 서점 쉬는 날이라 헌책방 골목에서 만났다. 지우는 평소보다 조금 꾸미고 나왔다.",
+      "open": [
+        "오셨어요? 저 사실 조금 일찍",
+        "여기예요. 길을 잃을까 봐",
+        ""
+      ]
+    },
+    {
+      "bg": "date",
+      "note": "약속한 날. 둘이서 은행잎이 떨어진 헌책방 골목을 천천히 걷는다. 지우는 들떠서 평소보다 말이 많다.",
+      "open": [
+        "저기 보세요, 저 가게가",
+        "은행잎이 벌써 이렇게",
+        ""
+      ]
+    }
+  ],
+  "lover_situations": [
+    {
+      "bg": "date",
+      "note": "사귄 뒤의 어느 쉬는 날. 둘이서 헌책방 골목을 손잡고 걷는다.",
+      "open": [
+        "손… 잡아도 돼요?",
+        "오늘은 천천히 걸어요.",
+        ""
+      ]
+    },
+    {
+      "bg": "night",
+      "note": "문을 닫은 뒤의 서점. 불을 하나만 켜 두고 둘만 남아 있다.",
+      "open": [
+        "불은 하나만 켜 뒀어요.",
+        "오늘 하루 어땠어요?",
+        ""
+      ]
+    },
+    {
+      "bg": "rain",
+      "note": "비 오는 날의 서점. 손님이 없어서 둘이 창가에 나란히 앉아 있다.",
+      "open": [
+        "이쪽으로 와서 앉아요.",
+        "빗소리 같이 들어요.",
+        ""
+      ]
+    }
+  ],
+  "confession_pattern": "(지우 ?씨|지우|당신|너|널)[을를가이]? ?(정말 |진짜 |많이 |계속 )?(좋아해|좋아합니다|좋아한다(?![고는면니])|사랑해|사랑합니다|좋아하는 것 같아|좋아하게 됐)|사귀자|사귈래|사귀어 ?(줘|주세요|요)|사귀고 싶|사겨요|여자친구 ?(해|되어|돼)|고백할게|(지우 씨가|지우가|네가) (너무 |정말 |진짜 )?좋아(?![하했한할])",
+  "dislikes": [
+    {
+      "pattern": "(빨리|얼른|서둘러|서두르|답답|아직도|언제까지|느려|굼뜨|꾸물)",
+      "penalty": 4,
+      "toast": "재촉하는 말은 지우가 제일 힘들어한다",
+      "max_rating": 0
+    }
+  ]
+}

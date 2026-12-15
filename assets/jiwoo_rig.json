@@ -1,0 +1,334 @@
+{
+ "version": 1797212751,
+ "width": 1024,
+ "height": 1536,
+ "neck": [
+  514.6,
+  407.1
+ ],
+ "eyeL": [
+  450.5,
+  244.5
+ ],
+ "eyeR": [
+  575.0,
+  242.9
+ ],
+ "mouth": [
+  514.6,
+  338.7
+ ],
+ "hairF": [
+  101.2,
+  323.0
+ ],
+ "hairB": [
+  220.9,
+  679.1,
+  580.6
+ ],
+ "neckY": 459.1,
+ "longHair": true,
+ "parts": [
+  {
+   "id": "hair_back",
+   "src": "jiwoo_rig_hair_back.webp",
+   "group": "hair",
+   "z": 0,
+   "x": 190.32,
+   "y": 0.0,
+   "w": 631.05,
+   "h": 900.0
+  },
+  {
+   "id": "body",
+   "src": "jiwoo_rig_body.webp",
+   "group": "body",
+   "z": 10,
+   "x": 153.0,
+   "y": 300.0,
+   "w": 694.0,
+   "h": 1236.0
+  },
+  {
+   "id": "face_base",
+   "src": "jiwoo_rig_face_base.webp",
+   "group": "head",
+   "z": 20,
+   "x": 374.01,
+   "y": 99.32,
+   "w": 279.49,
+   "h": 301.46
+  },
+  {
+   "id": "eyeL_neutral",
+   "src": "jiwoo_rig_eyeL_neutral.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 406.53,
+   "y": 219.73,
+   "w": 82.62,
+   "h": 47.46
+  },
+  {
+   "id": "eyeR_neutral",
+   "src": "jiwoo_rig_eyeR_neutral.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 538.37,
+   "y": 217.97,
+   "w": 80.86,
+   "h": 46.58
+  },
+  {
+   "id": "eyeL_blink",
+   "src": "jiwoo_rig_eyeL_blink.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 413.56,
+   "y": 237.3,
+   "w": 72.95,
+   "h": 28.12
+  },
+  {
+   "id": "eyeR_blink",
+   "src": "jiwoo_rig_eyeR_blink.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 540.12,
+   "y": 236.43,
+   "w": 72.07,
+   "h": 28.12
+  },
+  {
+   "id": "eyeL_happy",
+   "src": "jiwoo_rig_eyeL_happy.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 410.05,
+   "y": 230.27,
+   "w": 77.34,
+   "h": 33.4
+  },
+  {
+   "id": "eyeR_happy",
+   "src": "jiwoo_rig_eyeR_happy.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 537.49,
+   "y": 230.27,
+   "w": 78.22,
+   "h": 32.52
+  },
+  {
+   "id": "eyeL_pout",
+   "src": "jiwoo_rig_eyeL_pout.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 403.02,
+   "y": 209.18,
+   "w": 98.44,
+   "h": 61.52
+  },
+  {
+   "id": "eyeR_pout",
+   "src": "jiwoo_rig_eyeR_pout.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 519.91,
+   "y": 207.42,
+   "w": 103.71,
+   "h": 61.52
+  },
+  {
+   "id": "eyeL_sad",
+   "src": "jiwoo_rig_eyeL_sad.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 407.41,
+   "y": 224.12,
+   "w": 81.74,
+   "h": 42.19
+  },
+  {
+   "id": "eyeR_sad",
+   "src": "jiwoo_rig_eyeR_sad.webp",
+   "group": "eye",
+   "z": 30,
+   "x": 536.61,
+   "y": 223.24,
+   "w": 81.74,
+   "h": 40.43
+  },
+  {
+   "id": "mouth_neutral",
+   "src": "jiwoo_rig_mouth_neutral.webp",
+   "group": "mouth",
+   "z": 40,
+   "x": 479.48,
+   "y": 325.2,
+   "w": 71.19,
+   "h": 30.76
+  },
+  {
+   "id": "mouth_blink",
+   "src": "jiwoo_rig_mouth_blink.webp",
+   "group": "mouth",
+   "z": 40,
+   "x": 490.91,
+   "y": 326.07,
+   "w": 48.34,
+   "h": 30.76
+  },
+  {
+   "id": "mouth_happy",
+   "src": "jiwoo_rig_mouth_happy.webp",
+   "group": "mouth",
+   "z": 40,
+   "x": 478.6,
+   "y": 319.92,
+   "w": 72.07,
+   "h": 44.82
+  },
+  {
+   "id": "mouth_pout",
+   "src": "jiwoo_rig_mouth_pout.webp",
+   "group": "mouth",
+   "z": 40,
+   "x": 492.66,
+   "y": 328.71,
+   "w": 43.95,
+   "h": 18.46
+  },
+  {
+   "id": "mouth_sad",
+   "src": "jiwoo_rig_mouth_sad.webp",
+   "group": "mouth",
+   "z": 40,
+   "x": 485.63,
+   "y": 330.47,
+   "w": 55.37,
+   "h": 14.06
+  },
+  {
+   "id": "browL_neutral",
+   "src": "jiwoo_rig_browL_neutral.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 408.29,
+   "y": 188.96,
+   "w": 83.5,
+   "h": 30.76
+  },
+  {
+   "id": "browR_neutral",
+   "src": "jiwoo_rig_browR_neutral.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 529.58,
+   "y": 188.09,
+   "w": 87.01,
+   "h": 29.0
+  },
+  {
+   "id": "browL_blink",
+   "src": "jiwoo_rig_browL_blink.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 411.8,
+   "y": 188.96,
+   "w": 79.1,
+   "h": 28.12
+  },
+  {
+   "id": "browR_blink",
+   "src": "jiwoo_rig_browR_blink.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 530.46,
+   "y": 188.09,
+   "w": 80.86,
+   "h": 26.37
+  },
+  {
+   "id": "browL_happy",
+   "src": "jiwoo_rig_browL_happy.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 411.8,
+   "y": 188.96,
+   "w": 79.1,
+   "h": 29.0
+  },
+  {
+   "id": "browR_happy",
+   "src": "jiwoo_rig_browR_happy.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 531.34,
+   "y": 188.09,
+   "w": 82.62,
+   "h": 28.12
+  },
+  {
+   "id": "browL_pout",
+   "src": "jiwoo_rig_browL_pout.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 411.8,
+   "y": 196.88,
+   "w": 83.5,
+   "h": 26.37
+  },
+  {
+   "id": "browR_pout",
+   "src": "jiwoo_rig_browR_pout.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 526.94,
+   "y": 193.36,
+   "w": 84.38,
+   "h": 29.88
+  },
+  {
+   "id": "browL_sad",
+   "src": "jiwoo_rig_browL_sad.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 410.05,
+   "y": 187.21,
+   "w": 82.62,
+   "h": 31.64
+  },
+  {
+   "id": "browR_sad",
+   "src": "jiwoo_rig_browR_sad.webp",
+   "group": "brow",
+   "z": 45,
+   "x": 529.58,
+   "y": 186.33,
+   "w": 83.5,
+   "h": 29.88
+  },
+  {
+   "id": "glasses",
+   "src": "jiwoo_rig_glasses.webp",
+   "group": "head",
+   "z": 50,
+   "x": 396.86,
+   "y": 216.21,
+   "w": 232.91,
+   "h": 88.77
+  },
+  {
+   "id": "hair_front",
+   "src": "jiwoo_rig_hair_front.webp",
+   "group": "hair",
+   "z": 60,
+   "x": 325.67,
+   "y": 0.0,
+   "w": 351.56,
+   "h": 425.39
+  }
+ ]
+}

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연애 시뮬레이션</title>
+<style>
+  :root { --ink:#fff; --box:rgba(24,18,22,.78); --line:rgba(255,255,255,.22); --pink:#ff7fa0; --pink2:#ffb3c4;
+          --up:#8ff0b5; --down:#ff9c8f; --gold:#ffe9a8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:#0d0a0c; color:var(--ink);
+    font:16px/1.6 "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif; overflow:hidden; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  #stage { position:relative; height:100dvh; max-width:calc(100dvh * 16 / 9); margin:0 auto; overflow:hidden; background:#000; }
+
+  .bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1s ease; }
+  .bg.on { opacity:1; }
+  .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.25), transparent 22%, transparent 55%, rgba(0,0,0,.55)); pointer-events:none; }
+
+  #sprite { position:absolute; left:50%; bottom:0; height:94%; aspect-ratio:2/3; transform:translateX(-50%); pointer-events:none; }
+  #sprite img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom;
+    opacity:0; transition:opacity .35s ease; filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+  #sprite img.on { opacity:1; }
+  #rig { position:absolute; left:-6.25%; top:-6.25%; width:112.5%; height:106.25%; display:none; filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+  #sprite.live #rig { display:block; } #sprite.live img { display:none; }
+  #sprite.hop { animation:hop .35s ease; }
+  #sprite.shake { animation:shake .4s ease; }
+  @keyframes hop { 0%,100% { transform:translateX(-50%) translateY(0); } 40% { transform:translateX(-50%) translateY(-1.6%); } }
+  @keyframes shake { 0%,100% { transform:translateX(-50%); } 25% { transform:translateX(-51.2%); } 75% { transform:translateX(-48.8%); } }
+
+  #hud { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:10px; padding:12px 14px; z-index:5; }
+  .chip { background:var(--box); border:1px solid var(--line); border-radius:999px; padding:3px 12px; font-size:13px; font-weight:700; white-space:nowrap; backdrop-filter:blur(6px); }
+  .gauge { flex:1; max-width:320px; display:flex; align-items:center; gap:8px; background:var(--box); border:1px solid var(--line); border-radius:999px; padding:5px 12px; backdrop-filter:blur(6px); }
+  .gauge .heart { color:var(--pink); font-size:15px; transition:transform .3s; }
+  .gauge .heart.beat { transform:scale(1.5); }
+  .bar { position:relative; flex:1; height:8px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; }
+  .fill { position:absolute; inset:0 auto 0 0; width:20%; border-radius:999px; background:linear-gradient(90deg, var(--pink), var(--pink2)); transition:width .7s ease; }
+  .tick { position:absolute; top:0; bottom:0; width:2px; background:rgba(0,0,0,.45); }
+  .num { font-size:12px; font-variant-numeric:tabular-nums; min-width:26px; text-align:right; }
+  .delta { font-size:13px; font-weight:800; min-width:30px; opacity:0; transform:translateY(4px); transition:all .3s; }
+  .delta.show { opacity:1; transform:none; } .delta.up { color:var(--up); } .delta.down { color:var(--down); }
+  .spacer { flex:1; }
+  .mini { background:var(--box); border:1px solid var(--line); border-radius:999px; padding:3px 12px; font-size:13px; backdrop-filter:blur(6px); }
+  .mini:hover { border-color:#fff; }
+
+  #banner { position:absolute; top:34%; left:0; right:0; text-align:center; z-index:6; pointer-events:none; opacity:0; transition:opacity .6s; }
+  #banner.show { opacity:1; }
+  #banner span { display:inline-block; padding:10px 46px; font-size:20px; font-weight:800; letter-spacing:.3em;
+    background:linear-gradient(90deg, transparent, rgba(24,18,22,.85) 20%, rgba(24,18,22,.85) 80%, transparent); color:var(--gold); }
+
+  #ui { position:absolute; left:0; right:0; bottom:0; padding:0 3.5% calc(14px + env(safe-area-inset-bottom)); z-index:4; }
+  #choices { display:flex; flex-direction:column; gap:7px; align-items:center; margin-bottom:10px; min-height:0; }
+  .choice { width:min(100%, 620px); text-align:left; background:var(--box); border:1px solid var(--line); border-radius:12px; padding:8px 14px;
+    backdrop-filter:blur(6px); animation:rise .3s ease both; }
+  .choice:hover { border-color:var(--pink2); background:rgba(60,34,46,.88); }
+  .choice i { font-style:normal; margin-right:8px; }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } }
+  #box { position:relative; background:var(--box); border:1px solid var(--line); border-radius:16px; padding:22px 20px 12px; backdrop-filter:blur(8px); cursor:pointer; }
+  #name { position:absolute; top:-15px; left:18px; background:var(--pink); color:#3a1420; font-weight:800; font-size:14px; padding:2px 16px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  #name.me { background:#bcd7ff; color:#14233a; }
+  #name.other { background:#ffe2a8; color:#3a2a10; }
+  #name.narr { display:none; }
+  #text.narr { color:#e6e0f2; font-style:italic; }
+  #box.event { cursor:pointer; }
+  #box.event #f { opacity:.45; }
+  #sprite { transition:opacity .5s; }
+  #sprite.away { opacity:0; }
+  .choice.story { border-color:rgba(255,214,130,.75); }
+  #storyChip:empty { display:none; }
+  #logBody .line b.other { color:#ffd98a; }
+  #logBody .line.narr { opacity:.8; font-style:italic; }
+  #text { min-height:3.2em; font-size:17px; text-shadow:0 1px 2px rgba(0,0,0,.5); word-break:keep-all; overflow-wrap:anywhere; }
+  #text.wait::after { content:"…"; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  #f { display:flex; gap:8px; margin-top:8px; }
+  #m { flex:1; min-width:0; background:rgba(255,255,255,.1); border:1px solid var(--line); border-radius:10px; padding:9px 12px; color:#fff; font:inherit; }
+  #m::placeholder { color:rgba(255,255,255,.55); }
+  #m:focus { outline:none; border-color:var(--pink2); }
+  #send { background:var(--pink); color:#3a1420; font-weight:800; border:0; border-radius:10px; padding:0 18px; }
+  #send:disabled, #m:disabled { opacity:.45; }
+
+  .overlay { position:absolute; inset:0; z-index:10; display:none; align-items:center; justify-content:center; flex-direction:column; text-align:center; }
+  .overlay.show { display:flex; animation:fade .8s ease; }
+  @keyframes fade { from { opacity:0; } }
+  #title { background-size:cover; background-position:center; }
+  #title::before, #ending::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.6)); }
+  #title > *, #ending > * { position:relative; }
+  #title img { position:absolute; bottom:0; left:50%; height:88%; transform:translateX(-12%); filter:drop-shadow(0 6px 18px rgba(0,0,0,.4)); }
+  .logo { font-size:clamp(34px, 7vw, 64px); font-weight:900; letter-spacing:.08em; text-shadow:0 3px 14px rgba(0,0,0,.6); margin:0 0 4px; }
+  .sub { color:var(--gold); letter-spacing:.3em; margin-bottom:28px; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  .titlebox { margin-right:34%; }
+  .big { display:block; width:210px; margin:8px auto; padding:10px 0; border-radius:999px; border:1px solid var(--line); background:var(--box); font-weight:700; backdrop-filter:blur(6px); }
+  .big.primary { background:var(--pink); color:#3a1420; border-color:var(--pink); }
+  .big:hover { border-color:#fff; }
+  .note { margin-top:14px; font-size:12px; opacity:.75; text-shadow:0 1px 3px #000; }
+  #ending { background-size:cover; background-position:center; justify-content:flex-end; padding-bottom:7%; }
+  #ending h2 { font-size:clamp(26px, 5vw, 44px); margin:0; text-shadow:0 3px 14px rgba(0,0,0,.8); letter-spacing:.1em; }
+  #ending p { margin:6px 0 16px; text-shadow:0 2px 6px rgba(0,0,0,.9); }
+  #ending .row { display:flex; gap:10px; }
+  #ending .big { margin:0; width:170px; }
+  #dayend { background:rgba(12,8,12,.82); backdrop-filter:blur(6px); padding:0 8%; }
+  #dayend h2 { margin:0 0 6px; font-size:clamp(24px,4.5vw,38px); letter-spacing:.12em; color:var(--gold); }
+  #dayend .gain { font-size:18px; font-weight:800; margin-bottom:14px; }
+  #dayend .memo { max-width:560px; margin:0 auto 10px; padding:12px 16px; border-radius:12px; background:var(--box); border:1px solid var(--line); text-align:left; }
+  #dayend .memo b { display:block; font-size:12px; color:var(--pink2); margin-bottom:2px; }
+  #dayend .hint { max-width:560px; margin:0 auto 14px; font-size:14px; color:var(--gold); }
+  #dayend .hint:empty, #dayend .memo:empty { display:none; }
+  .toast { position:absolute; top:58px; left:50%; transform:translateX(-50%); z-index:6; background:var(--box); border:1px solid var(--line); border-radius:999px; padding:4px 16px; font-size:13px;
+    opacity:0; transition:opacity .4s; pointer-events:none; white-space:nowrap; backdrop-filter:blur(6px); }
+  .toast.show { opacity:1; }
+  #logview .daymark { margin:14px 0 8px; color:var(--gold); font-size:13px; letter-spacing:.2em; }
+  #logview { background:rgba(10,8,10,.9); justify-content:flex-start; padding:56px 6% 20px; overflow-y:auto; text-align:left; align-items:stretch; }
+  #logview .line { margin:0 0 10px; } #logview b { color:var(--pink2); margin-right:8px; } #logview b.me { color:#bcd7ff; }
+  #logview .close { position:absolute; top:12px; right:14px; }
+
+  #cast { display:flex; gap:10px; justify-content:center; margin:6px 0 16px; flex-wrap:wrap; }
+  .card { width:132px; padding:10px 8px 9px; border-radius:14px; border:1px solid var(--line); background:rgba(20,14,18,.55); color:inherit; font:inherit; cursor:pointer;
+    backdrop-filter:blur(6px); transition:transform .15s, border-color .15s, background .15s; }
+  .card:hover { transform:translateY(-2px); } .card.on { border-color:var(--pink2); background:rgba(70,30,48,.7); }
+  .card .face { width:64px; height:64px; border-radius:50%; margin:0 auto 6px; background-size:330%; background-position:50% 9%; background-color:rgba(255,255,255,.12); border:1px solid var(--line); }
+  .card b { display:block; font-size:15px; } .card span { display:block; font-size:11px; opacity:.8; line-height:1.35; margin-top:2px; }
+  .card em { display:block; font-style:normal; font-size:11px; color:var(--gold); margin-top:4px; min-height:14px; }
+
+  #settings { background:rgba(10,8,10,.88); backdrop-filter:blur(6px); z-index:20; }
+  #settings .panel { width:min(92%, 460px); text-align:left; background:var(--box); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  #settings h2 { margin:0 0 12px; color:var(--gold); letter-spacing:.1em; }
+  #settings label { display:block; font-size:13px; margin:10px 0 0; }
+  #settings select, #settings input { display:block; width:100%; margin-top:4px; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.1); color:#fff; font:inherit; }
+  #settings select option { color:#000; }
+  #settings .big { width:100%; margin:12px 0 0; }
+  #settings .row { display:flex; gap:8px; } #settings .row .big { flex:1; }
+  #settings .small { font-size:12px; opacity:.8; margin:10px 0 0; line-height:1.5; }
+  #settings .small:empty { display:none; }
+  #settings #aiClose { margin-top:12px; }
+  #aiMsg { margin-top:10px; font-size:13px; min-height:1.2em; color:var(--gold); }
+  @media (max-aspect-ratio: 3/4) {
+    .card { width:100px; } .card .face { width:48px; height:48px; }
+    #sprite { height:78%; bottom:17%; }
+    #title img { height:70%; transform:translateX(-50%); }
+    .titlebox { margin-right:0; margin-bottom:46%; }
+    .gauge { max-width:none; }
+    #text { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg on" id="bgA"></div><div class="bg" id="bgB"></div><div class="shade"></div>
+  <div id="sprite"><img id="spA" alt=""><img id="spB" alt=""><canvas id="rig"></canvas></div>
+
+  <div id="hud">
+    <span class="chip" id="dayChip">1일째</span>
+    <span class="chip" id="stageChip">친구</span>
+    <span class="chip" id="storyChip"></span>
+    <div class="gauge" aria-label="호감도">
+      <span class="heart" id="heart">♥</span>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+      <span class="num" id="num">20</span>
+    </div>
+    <span class="delta" id="delta"></span>
+    <span class="spacer"></span>
+    <button class="mini" id="btnSound" type="button" title="소리">🔊</button>
+    <button class="mini" id="btnAI2" type="button" title="AI 설정">⚙</button>
+    <button class="mini" id="btnLog" type="button">기록</button>
+    <button class="mini" id="btnTitle" type="button">타이틀</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div id="banner"><span id="bannerText"></span></div>
+
+  <div id="ui">
+    <div id="choices"></div>
+    <div id="box">
+      <div id="name"></div>
+      <div id="text"></div>
+      <form id="f">
+        <input id="m" autocomplete="off" placeholder="직접 말하기…" maxlength="300">
+        <button id="send">말하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay show" id="title">
+    <img id="titleImg" alt="">
+    <div class="titlebox">
+      <h1 class="logo" id="logo"></h1>
+      <div class="sub" id="sub"></div>
+      <div id="cast"></div>
+      <button class="big primary" id="btnNew" type="button">처음부터</button>
+      <button class="big" id="btnContinue" type="button">이어하기</button>
+      <button class="big" id="btnAI" type="button">⚙ AI 설정</button>
+      <div class="note">등장인물은 모두 성인입니다 · 내 OpenAI·Claude 키로 브라우저에서 구동</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ending">
+    <h2 id="endTitle"></h2><p id="endText"></p>
+    <div class="row">
+      <button class="big" id="endRestart" type="button">처음부터</button>
+      <button class="big primary" id="endContinue" type="button">이어서 하기</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="dayend">
+    <h2 id="dayTitle"></h2><div class="gain" id="dayGain"></div>
+    <div class="memo" id="dayMemo"></div><div class="hint" id="dayHint"></div>
+    <button class="big primary" id="dayNext" type="button" disabled>정리하는 중…</button>
+  </div>
+
+  <div class="overlay" id="settings">
+    <div class="panel">
+      <h2>AI 설정</h2>
+      <label>AI 회사<select id="aiProvider"><option value="claude">Claude (Anthropic)</option><option value="openai">OpenAI</option></select></label>
+      <label>API 키<input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="여기에 API 키를 붙여 넣으세요"></label>
+      <button class="big" id="aiLoad" type="button">모델 목록 불러오기</button>
+      <label>모델<select id="aiModel"></select></label>
+      <p class="small" id="aiTip"></p>
+      <p class="small">키는 이 브라우저(localStorage)에만 저장되고, 고른 AI 회사로만 직접 보내집니다. 이 사이트 서버로는 아무것도 보내지 않습니다.
+        사용 요금은 키 주인의 계정에 청구됩니다. 공용 PC에서는 다 쓰고 ‘키 지우기’를 눌러 주세요.</p>
+      <div class="row"><button class="big" id="aiClear" type="button">키 지우기</button><button class="big primary" id="aiSave" type="button">확인하고 저장</button></div>
+      <button class="mini" id="aiClose" type="button">닫기</button>
+      <div id="aiMsg"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="logview"><button class="mini close" id="logClose" type="button">닫기</button><div id="logBody"></div></div>
+</div>
+
+<script src="assets/rig.js"></script>
+<script src="engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TONE_ICON = { '다정':'🤍', '장난':'😏', '설렘':'💗' };
+const asset = f => 'assets/' + f;
+const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? a : b);      // 서연과 / 지우와
+let cast = [], CH = null, KEY = 'seoyeon-vn-v2', ready = Promise.resolve();              // CH = the character being played
+
+let game = { turns_per_day:9, stages:[{name:'친구',min:0},{name:'썸',min:35},{name:'고백',min:65}], fresh:{ affection:10, stage:'친구', day:1, turn:0, bg:'day' } };
+let save = null;
+let busy = false, choiceToken = 0, pendingEvent = null;
+
+/* ---------- sound: music and jingles made with the local ACE Music V1 Flash model; tiny blips are synthesized ---------- */
+const snd = { on: localStorage.getItem('vn-sound') !== 'off', unlocked: false, cur: null, want: null, ac: null, vol: 0.32 };
+const SFX = {}; ['up', 'down', 'dayend', 'date', 'success'].forEach(n => { const a = new Audio(asset(`sfx_${n}.mp3`)); a.preload = 'auto'; a.volume = 0.55; SFX[n] = a; });
+function fade(a, to, ms, then) { const from = a.volume, t0 = performance.now(); clearInterval(a._f);
+  a._f = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = from + (to - from) * k; if (k >= 1) { clearInterval(a._f); if (then) then(); } }, 40); }
+function music(file) {      // cross-fade to a looping track; null = silence
+  snd.want = file; if (!snd.on || !snd.unlocked) return;
+  if (snd.cur && snd.cur.dataset.f === file) return;
+  const old = snd.cur; if (old) fade(old, 0, 900, () => old.pause());
+  snd.cur = null; if (!file) return;
+  const a = new Audio(asset(file)); a.loop = true; a.volume = 0; a.dataset.f = file; snd.cur = a; a.play().then(() => fade(a, snd.vol, 1200)).catch(() => {});
+}
+function sfx(name) { if (!snd.on || !snd.unlocked) return; const a = SFX[name]; if (!a) return; a.currentTime = 0; a.play().catch(() => {}); }
+function blip(freq, len = 0.035, vol = 0.03, type = 'triangle') {
+  if (!snd.on || !snd.unlocked) return; const ac = snd.ac || (snd.ac = new (window.AudioContext || window.webkitAudioContext)());
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + len);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + len);
+}
+function soundButton() { $('btnSound').textContent = snd.on ? '🔊' : '🔇'; }
+addEventListener('pointerdown', () => { if (snd.unlocked) return; snd.unlocked = true; if (snd.want) { const w = snd.want; snd.want = null; music(w); } }, true);
+addEventListener('pointerdown', e => { if (e.target.closest('button')) blip(880, 0.05, 0.04, 'sine'); }, true);
+
+/* ---------- visuals ---------- */
+let bgFront = 'A', spFront = 'A', curBg = null, curEmo = null, live = null;
+let rigToken = 0;
+function loadRig() {      // the layered, moving character; without it (or with ?static) the still sprite shows
+  const token = ++rigToken; if (live) { live.destroy(); live = null; } curOutfit = null; $('sprite').classList.remove('live');
+  const cv = document.createElement('canvas'); cv.id = 'rig'; $('rig').replaceWith(cv); $('spA').classList.remove('on'); $('spB').classList.remove('on'); curEmo = null;
+  if (!window.CharRig || /[?&]static\b/.test(location.search)) return;
+  CharRig.create(cv, 'assets/', CH.rig).then(async r => { if (token !== rigToken) return r.destroy(); live = r; r.setExpression(curEmo || 'neutral');
+      const want = curOutfit; curOutfit = null; if (want) await setOutfit(want, true); $('sprite').classList.add('live'); })
+    .catch(e => console.warn('rig off:', e));
+}
+function setBg(key) {
+  music(CH.bgm && (CH.bgm[key] || CH.bgm.day));
+  if (key === curBg) return; curBg = key;
+  const img = new Image();      // two changes in a row: only the latest one is shown
+  img.onload = () => { if (key !== curBg) return; const next = bgFront === 'A' ? 'B' : 'A';
+    $('bg' + next).style.backgroundImage = `url(${img.src})`; $('bg' + next).classList.add('on'); $('bg' + bgFront).classList.remove('on'); bgFront = next; };
+  img.src = asset(CH.bg[key] || CH.bg.day);
+}
+let curOutfit = null;
+function outfitOf(id) { return (CH.outfits || []).find(o => o.id === id); }
+async function setOutfit(id, instant) {      // change clothes: fade the character out, swap the body layer, fade back in
+  if (!id || id === curOutfit) return; const o = outfitOf(id); if (!o) return;
+  const first = curOutfit === null; curOutfit = id;
+  if (!first && !instant) { $('sprite').classList.add('away'); await new Promise(r => setTimeout(r, 520)); }
+  try { if (live) await live.setOutfit(o.src ? o : null); } catch (e) { console.warn('outfit', e); }
+  if (!live && o.sprite) { ['spA', 'spB'].forEach(k => { if ($(k).classList.contains('on')) { $(k).dataset.f = o.sprite; $(k).src = asset(o.sprite); } }); }
+  if (!first && !instant && !($('box').classList.contains('event') && save.event && save.event.sprite === false)) $('sprite').classList.remove('away');
+}
+function setEmotion(emo, motion) {
+  const sp = $('sprite');
+  if (live) { live.setExpression(emo); if (motion) live.play(motion === 'shake' ? 'flinch' : motion); curEmo = emo; return; }
+  if (motion) { sp.classList.remove('hop', 'shake'); void sp.offsetWidth; sp.classList.add(motion); }
+  if (emo === curEmo) return; curEmo = emo; const file = CH.sprites[emo] || CH.sprites.neutral;
+  if ($('sp' + spFront).classList.contains('on') && $('sp' + spFront).dataset.f === file) return;
+  const next = spFront === 'A' ? 'B' : 'A', el = $('sp' + next);
+  el.onload = () => { el.classList.add('on'); $('sp' + spFront).classList.remove('on'); spFront = next; };
+  el.dataset.f = file; el.src = asset(file);
+}
+function meter(delta) {
+  const { affection, stage, day = 1, turn = 0 } = save.state;
+  $('fill').style.width = affection + '%'; $('num').textContent = affection; $('stageChip').textContent = stage + (save.state.sulk ? ' · 냉전' : '');
+  $('dayChip').textContent = `${day}일째 · ${Math.min(turn, game.turns_per_day)}/${game.turns_per_day}`;
+  $('storyChip').textContent = game.story_total ? `이야기 ${(save.state.seen || []).length}/${game.story_total}` : '';
+  if (delta) {
+    const d = $('delta'); d.textContent = (delta > 0 ? '+' : '') + delta; d.className = 'delta show ' + (delta > 0 ? 'up' : 'down');
+    $('heart').classList.add('beat'); setTimeout(() => $('heart').classList.remove('beat'), 350);
+    clearTimeout(meter.t); meter.t = setTimeout(() => d.classList.remove('show'), 2600);
+  }
+}
+function toast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200); }
+function banner(text) {
+  $('bannerText').textContent = text; $('banner').classList.add('show');
+  setTimeout(() => $('banner').classList.remove('show'), 2200);
+}
+
+/* ---------- typewriter ---------- */
+const tw = { full:'', shown:0, done:true, timer:null, onEnd:null };
+function say(who, text, streaming) {
+  const npc = who === CH.name, me = who === '주인공' || who === '나';      // other names = side characters, '' = narration
+  $('name').textContent = npc ? CH.name : me ? '나' : who; $('name').className = npc ? '' : me ? 'me' : who ? 'other' : 'narr'; $('text').classList.toggle('narr', !who);
+  tw.who = who; tw.full = text; tw.shown = 0; tw.done = !streaming; $('text').textContent = ''; $('text').classList.toggle('wait', streaming && !text);
+  clearInterval(tw.timer); tw.timer = setInterval(tick, 28);
+}
+function tick() {
+  if (live) live.setTalking(tw.who === CH.name && tw.shown < tw.full.length);
+  if (tw.shown < tw.full.length) { tw.shown++; if (tw.shown % 3 === 0) blip(tw.who === CH.name ? 620 : 420); $('text').textContent = tw.full.slice(0, tw.shown); $('text').classList.remove('wait'); }
+  else if (tw.done) { clearInterval(tw.timer); tw.timer = null; const cb = tw.onEnd; tw.onEnd = null; if (cb) cb(); }
+}
+function skip() { if (tw.timer) { tw.shown = tw.full.length; $('text').textContent = tw.full; } }
+
+/* ---------- game flow ---------- */
+function fresh() { const st = JSON.parse(JSON.stringify(game.fresh));      // history = whole log, today = what the model sees
+  if (game.first_event) return { history:[{ day:1 }], today:[], state:st, bg:st.bg || 'day', emo:'neutral', event:game.first_event };      // the story opens with a scene
+  return { history:[{ day:1 }, { who:CH.name, text:CH.opening }], today:[{ who:CH.name, text:CH.opening }], state:st, bg:st.bg || 'day', emo:'smile' }; }
+function persist() { save.history = save.history.slice(-400); save.bg = curBg; save.emo = curEmo; localStorage.setItem(KEY, JSON.stringify(save)); }
+function enter() {
+  $('title').classList.remove('show'); $('ending').classList.remove('show');
+  curBg = null; curEmo = null; setBg(save.bg || 'day'); setEmotion(save.emo || 'neutral'); meter(0);
+  setOutfit(save.state.outfit, true);
+  if (save.event) return playEvent();
+  const last = [...save.today].reverse().find(t => t.who === CH.name);
+  say(CH.name, last ? last.text : CH.opening, false);
+  if (save.state.turn >= game.turns_per_day) { lock(true); tw.onEnd = () => awaitDayEnd(); } else { tw.onEnd = loadChoices; lock(false); }
+}
+function lock(on) { busy = on; $('m').disabled = on; $('send').disabled = on; if (on) { $('choices').innerHTML = ''; choiceToken++; } }
+
+async function loadChoices() {
+  const token = ++choiceToken;
+  try {
+    const r = await fetch('/api/choices', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ char:CH.id, history:save.today, state:save.state }) });
+    const { choices } = await r.json();
+    if (token !== choiceToken || busy) return;
+    $('choices').innerHTML = '';
+    choices.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.style.animationDelay = (i * 80) + 'ms';
+      const ic = document.createElement('i'); ic.textContent = TONE_ICON[c.tone] || '💬'; b.append(ic, c.text);
+      b.onclick = e => { e.stopPropagation(); send(c.text); };
+      $('choices').append(b);
+    });
+  } catch (e) {}
+}
+
+async function send(message) {
+  if (busy || !message) return;
+  lock(true); say('주인공', message, false);
+
+  await new Promise(r => setTimeout(r, Math.min(1400, 350 + message.length * 28)));
+  say(CH.name, '', true);
+  let text = '', g = null, emo = 'neutral', move = null;
+  try {
+    const r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ char:CH.id, history:save.today, message, state:save.state }) });
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream:true }); const parts = buf.split('\n\n'); buf = parts.pop();
+      for (const p of parts) {
+        if (!p.startsWith('data:')) continue;
+        const d = JSON.parse(p.slice(5));
+        if (d.game) {
+          g = d.game; const before = save.state.stage;
+          save.state = g.state; meter(g.delta); if (g.date_set) sfx('date'); else if (g.delta > 0) sfx('up'); else if (g.delta < 0) sfx('down');
+          if (g.date_set) toast('💌 약속을 잡았다 — 다음 날은 데이트');
+          else if (g.capped) toast('오늘은 마음이 충분히 움직였다 (하루 한도)');
+          else if (g.repeated && g.delta <= 0 && g.rating > 0) toast('같은 방식은 오늘 더 안 통한다');
+          if (g.toast) toast(g.toast);
+          if (!live) setEmotion(curEmo, g.delta < 0 ? 'shake' : 'hop'); else if (g.delta < 0) live.play('flinch');
+          if (before !== g.stage) banner('— ' + g.stage + ' —');
+          continue;
+        }
+        if (d.error) { tw.full = '(' + d.error + ')'; if (/키|설정/.test(d.error)) openSettings(); continue; }
+        text = d.text; tw.full = text; if (d.emotion) emo = d.emotion; if (d.motion) move = d.motion;
+      }
+    }
+  } catch (err) { text = ''; tw.full = '(연결이 끊겼어요: ' + err.message + ')'; }
+  tw.done = true;
+  if (g && (g.event === 'success' || g.event === 'notyet')) emo = 'shy'; if (g && save.state.sulk && emo !== 'sad') emo = 'pout'; if (g && (g.event === 'rejected' || g.event === 'crossed')) emo = 'sad'; if (g && g.event === 'distant') emo = 'pout';
+  setEmotion(emo, live && move !== 'none' ? move : null);
+
+  if (text) { const pair = [{ who:'주인공', text:message }, { who:CH.name, text }]; save.history.push(...pair); save.today.push(...pair); }
+  tw.onEnd = () => {
+    persist();
+    if (g && g.event === 'reconcile') { meter(0); if (g.day_end) awaitDayEnd(); else { lock(false); loadChoices(); } }
+    else if (g && g.event === 'notyet') { toast('💭 ' + (game.notyet_toast || '아직 때가 아니다')); if (g.day_end) awaitDayEnd(); else { lock(false); loadChoices(); } }
+    else if (g && g.event) { pendingEvent = g.ending || g.event; $('m').placeholder = '화면을 눌러 계속…'; }
+    else if (g && g.day_end) awaitDayEnd();
+    else { lock(false); loadChoices(); $('m').focus({ preventScroll:true }); }
+  };
+  if (!tw.timer) tw.timer = setInterval(tick, 28);
+}
+
+function awaitDayEnd() { pendingEvent = 'dayend'; $('m').placeholder = '화면을 눌러 하루 마무리…'; }
+let nextDayData = null;
+async function closeDay() {
+  nextDayData = null; $('dayTitle').textContent = `${save.state.day}일째 끝`; $('dayGain').textContent = ''; $('dayMemo').textContent = ''; $('dayHint').textContent = '';
+  $('dayNext').disabled = true; $('dayNext').textContent = '정리하는 중…'; $('dayend').classList.add('show'); sfx('dayend');
+  try {
+    const r = await fetch('/api/next_day', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ char:CH.id, history:save.today, state:save.state }) });
+    const d = await r.json(), sm = d.summary; nextDayData = d;
+    $('dayGain').textContent = `오늘 호감도 ${sm.net > 0 ? '+' : ''}${sm.net}  ·  현재 ${sm.affection}  ·  ${sm.stage_after}`;
+    if (sm.memory) { const b = document.createElement('b'); b.textContent = CH.name + '의 기억'; $('dayMemo').append(b, sm.memory); }
+    $('dayHint').textContent = sm.dated ? `💗 데이트를 잘 마쳤다. ${josa(CH.name, '과', '와')} 한층 가까워졌다.` : sm.date_today ? `💌 내일은 ${josa(CH.name, '과', '와')} 약속한 날이다.` : (sm.hint || '');
+    if (sm.note) $('dayHint').textContent = sm.note + ($('dayHint').textContent ? '  ·  ' + $('dayHint').textContent : '');
+    $('dayNext').textContent = '다음 날'; $('dayNext').disabled = false;
+  } catch (e) { $('dayNext').textContent = '다시 시도'; $('dayNext').disabled = false; }
+}
+function startDay() {
+  const d = nextDayData; if (!d) return closeDay();
+  const before = save.state.stage; save.state = d.state; nextDayData = null;
+  $('dayend').classList.remove('show'); $('m').placeholder = '직접 말하기…';
+  banner(`— ${d.state.day}일째${before !== d.state.stage ? ' · ' + d.state.stage : ''} —`);
+  setOutfit(d.state.outfit);
+  if (d.event) { save.today = []; save.history.push({ day:d.state.day }); save.event = d.event; meter(0); localStorage.setItem(KEY, JSON.stringify(save)); return playEvent(); }
+  save.today = [{ who:CH.name, text:d.opening }]; save.history.push({ day:d.state.day }, { who:CH.name, text:d.opening });
+  setBg(d.state.bg || 'day'); meter(0);
+  setEmotion(d.emotion, live && d.motion !== 'none' ? d.motion : null); say(CH.name, d.opening, false); tw.onEnd = () => { persist(); lock(false); loadChoices(); };
+}
+/* ---------- story scenes: written lines played one click at a time, then a choice ---------- */
+let evNext = null;
+function showSprite(on) { $('sprite').classList.toggle('away', !on); }
+function evLine(l) {
+  if (l[0] === '@show' || l[0] === '@hide') { showSprite(l[0] === '@show'); return Promise.resolve(); }
+  if (l[0] === CH.name && l[2]) setEmotion(l[2]);
+  say(l[0], l[1], false);
+  return new Promise(res => { tw.onEnd = () => { evNext = res; }; });
+}
+function evChoose(list) {
+  return new Promise(res => { $('choices').innerHTML = '';
+    list.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'choice story'; b.style.animationDelay = (i * 80) + 'ms';
+      const ic = document.createElement('i'); ic.textContent = '◆'; b.append(ic, t);
+      b.onclick = e => { e.stopPropagation(); $('choices').innerHTML = ''; res(i); }; $('choices').append(b); }); });
+}
+async function playEvent() {
+  const ev = save.event; lock(true); $('m').placeholder = '화면을 눌러 계속…'; $('box').classList.add('event');
+  showSprite(ev.sprite !== false); setBg(ev.bg); if (ev.bgm) music(ev.bgm); setEmotion('neutral'); meter(0); toast('📖 ' + ev.title);
+  for (const l of ev.lines) await evLine(l);
+  const i = await evChoose(ev.choices);
+  await evLine(['나', ev.choices[i]]);
+  let r = null;
+  while (!r) {
+    try { r = await (await fetch('/api/event', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ char:CH.id, state:save.state, id:ev.id, choice:i }) })).json(); }
+    catch (e) { toast('연결이 끊겼어요. 다시 시도합니다…'); await new Promise(x => setTimeout(x, 1500)); }
+  }
+  for (const l of r.lines) await evLine(l);
+  save.state = r.state; meter(r.delta); if (r.delta > 0) sfx('up'); else if (r.delta < 0) { sfx('down'); if (live) live.play('flinch'); }
+  save.history.push({ event:ev.title }, ...[...ev.lines, ['나', ev.choices[i]], ...r.lines].filter(l => l[0][0] !== '@').map(l => ({ who:l[0], text:l[1] })));
+  save.today = r.today; save.event = null; showSprite(true); $('box').classList.remove('event'); $('m').placeholder = '직접 말하기…';
+  if (r.ending) { persist(); return showEnding(r.ending); }
+  setBg(r.state.bg || 'day'); persist();
+  if (r.stage_changed) banner('— ' + r.state.stage + ' —');
+  if (r.sulk) { banner('— 냉전 —'); setEmotion('pout'); }
+  lock(false); loadChoices();
+}
+
+function showEnding(ev) {
+  const [t, p, img, cont] = CH.endings[ev]; music(CH.bgm && CH.bgm[ev]); if (ev === 'success' || ev === 'good' || ev === 'normal') sfx('success');
+  $('endTitle').textContent = t; $('endText').textContent = p; $('endContinue').textContent = cont; $('endContinue').style.display = cont ? '' : 'none';
+  $('ending').style.backgroundImage = `url(${asset(img)})`; $('ending').classList.add('show');
+}
+
+/* ---------- wiring ---------- */
+$('box').onclick = e => {
+  if (e.target.closest('#f')) return;
+  if (tw.timer) return skip();
+  if (evNext) { const go = evNext; evNext = null; return go(); }
+  if (pendingEvent === 'dayend') { pendingEvent = null; return closeDay(); }
+  if (pendingEvent) { const ev = pendingEvent; pendingEvent = null; $('m').placeholder = '직접 말하기…'; showEnding(ev); }
+};
+$('stage').addEventListener('click', e => { if ($('box').classList.contains('event') && !e.target.closest('#box, #hud, button, .overlay')) $('box').click(); });      // during a scene, a click anywhere moves on
+addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && $('box').classList.contains('event') && !e.target.closest('button')) { e.preventDefault(); $('box').click(); } });
+$('f').onsubmit = e => { e.preventDefault(); const v = $('m').value.trim(); $('m').value = ''; send(v); };
+$('btnNew').onclick = async () => { if (!VNAI.AI.ready()) return openSettings(); await ready; save = fresh(); localStorage.setItem(KEY, JSON.stringify(save)); enter(); };
+$('btnContinue').onclick = async () => { if (!VNAI.AI.ready()) return openSettings(); await ready; if (save) enter(); };
+$('btnTitle').onclick = () => { persist(); pickChar(CH.id, true); $('title').classList.add('show'); music(CH.bgm && CH.bgm.title); };
+$('btnSound').onclick = () => { snd.on = !snd.on; localStorage.setItem('vn-sound', snd.on ? 'on' : 'off'); soundButton(); if (snd.on) { snd.unlocked = true; const w = snd.want; snd.want = null; music(w); } else { const w = snd.cur && snd.cur.dataset.f; if (snd.cur) snd.cur.pause(); snd.cur = null; snd.want = w; } };
+soundButton();
+$('endRestart').onclick = () => { save = fresh(); enter(); persist(); };
+$('endContinue').onclick = () => { $('ending').classList.remove('show'); music(CH.bgm && (CH.bgm[curBg] || CH.bgm.day)); if (save.state.stage === '연인') setBg(CH.lover_bg);
+  $('m').placeholder = '직접 말하기…';
+  if (save.state.turn >= game.turns_per_day) awaitDayEnd(); else { lock(false); loadChoices(); } };
+$('dayNext').onclick = startDay;
+
+/* ---------- AI settings (the player's own key) ---------- */
+const PREFER = { claude: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'], openai: ['gpt-6', 'gpt-6-luna', 'gpt-5.5', 'gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] };
+const TIPS = { claude: '기본값은 Claude Opus 5.5입니다. 더 빠르고 싸게 하려면 Claude Haiku 5.5를 고르세요.', openai: '목록에서 대화용 GPT 모델을 고르세요. mini 모델이 빠르고 쌉니다.' };
+function fillModels(list, want) {
+  const sel = $('aiModel'); sel.innerHTML = '';
+  list.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name === m.id ? m.id : `${m.name} (${m.id})`; sel.append(o); });
+  const p = $('aiProvider').value, ids = list.map(m => m.id);
+  sel.value = want && ids.includes(want) ? want : (PREFER[p].find(id => ids.includes(id)) || ids[0] || '');
+}
+function openSettings() {
+  const a = VNAI.AI.get(); $('aiProvider').value = a.provider || 'claude'; $('aiKey').value = a.key || '';
+  fillModels(a.model ? [{ id: a.model, name: a.model }] : [], a.model); $('aiTip').textContent = TIPS[$('aiProvider').value]; $('aiMsg').textContent = '';
+  $('settings').classList.add('show');
+}
+async function loadModels() {
+  const p = $('aiProvider').value, key = $('aiKey').value.trim(); if (!key) { $('aiMsg').textContent = 'API 키를 먼저 넣어 주세요.'; return false; }
+  $('aiMsg').textContent = '모델 목록을 불러오는 중…';
+  try { const list = await VNAI.listModels(p, key); fillModels(list, $('aiModel').value); $('aiMsg').textContent = `모델 ${list.length}개를 찾았어요.`; return true; }
+  catch (e) { $('aiMsg').textContent = e.message; return false; }
+}
+$('aiProvider').onchange = () => { $('aiModel').innerHTML = ''; $('aiTip').textContent = TIPS[$('aiProvider').value]; if ($('aiKey').value.trim()) loadModels(); };
+$('aiLoad').onclick = loadModels;
+$('aiSave').onclick = async () => {
+  const p = $('aiProvider').value, key = $('aiKey').value.trim();
+  if (!$('aiModel').value && !(await loadModels())) return;
+  const prev = VNAI.AI.get(); VNAI.AI.set({ provider: p, key, model: $('aiModel').value });
+  $('aiMsg').textContent = '연결을 확인하는 중…';
+  try { await VNAI.ask({ system: '한 단어로만 답한다.', user: '안녕이라고만 말해.', max: 20 }); $('aiMsg').textContent = '연결됐어요. 저장했습니다.'; setTimeout(() => $('settings').classList.remove('show'), 700); }
+  catch (e) { VNAI.AI.set(prev); $('aiMsg').textContent = e.message; }
+};
+$('aiClear').onclick = () => { localStorage.removeItem('vn-ai'); $('aiKey').value = ''; $('aiModel').innerHTML = ''; $('aiMsg').textContent = '키를 지웠어요.'; };
+$('aiClose').onclick = () => $('settings').classList.remove('show');
+$('btnAI').onclick = openSettings; $('btnAI2').onclick = openSettings;
+$('btnLog').onclick = () => {
+  $('logBody').innerHTML = '';
+  save.history.forEach(t => { const p = document.createElement('p'); if (t.day) { p.className = 'daymark'; p.textContent = `— ${t.day}일째 —`; $('logBody').append(p); return; }
+    if (t.event) { p.className = 'daymark'; p.textContent = `◆ ${t.event}`; $('logBody').append(p); return; }
+    const me = t.who === '주인공' || t.who === '나';
+    if (!t.who) { p.className = 'line narr'; p.textContent = t.text; $('logBody').append(p); return; }
+    p.className = 'line'; const b = document.createElement('b');
+    b.textContent = t.who === CH.name ? CH.name : me ? '나' : t.who; if (me) b.className = 'me'; else if (t.who !== CH.name) b.className = 'other'; p.append(b, t.text); $('logBody').append(p); });
+  $('logview').classList.add('show'); $('logview').scrollTop = 1e9;
+};
+$('logClose').onclick = () => $('logview').classList.remove('show');
+
+/* ---------- characters ---------- */
+function cards() {
+  $('cast').innerHTML = '';
+  cast.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'card' + (CH && c.id === CH.id ? ' on' : '');
+    const f = document.createElement('div'); f.className = 'face'; f.style.backgroundImage = `url(${asset(c.portrait)})`;
+    const n = document.createElement('b'); n.textContent = c.name; const d = document.createElement('span'); d.textContent = c.blurb;
+    const sv = JSON.parse(localStorage.getItem(c.save_key) || 'null'), e = document.createElement('em');
+    e.textContent = sv ? `${sv.state.day || 1}일째 · ${sv.state.stage} · ♥${sv.state.affection} · 이야기 ${(sv.state.seen || []).length}/${c.story_total || 8}` : '새 이야기';
+    b.append(f, n, d, e); b.onclick = () => pickChar(c.id); $('cast').append(b); });
+}
+function pickChar(id, keepRig) {
+  const prev = CH; CH = cast.find(c => c.id === id) || cast[0]; KEY = CH.save_key; localStorage.setItem('vn-last-char', CH.id);
+  save = JSON.parse(localStorage.getItem(KEY) || 'null');
+  document.title = `${CH.title} · ${CH.name}`; $('logo').textContent = CH.title; $('sub').textContent = CH.sub; $('titleImg').src = asset(CH.portrait);
+  $('title').style.backgroundImage = `url(${asset(CH.bg[CH.title_bg])})`; if ($('title').classList.contains('show')) music(CH.bgm && CH.bgm.title); $('btnContinue').style.display = save ? '' : 'none'; cards();
+  if (keepRig && prev === CH) return;
+  loadRig();
+  ready = fetch('/api/game?c=' + CH.id).then(r => r.json()).then(gm => {
+    game = gm; $('bar').querySelectorAll('.tick').forEach(t => t.remove());
+    gm.stages.slice(1).forEach(st => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = st.min + '%'; $('bar').append(t); });
+    Object.values(CH.bg).forEach(f => { new Image().src = asset(f); }); Object.values(CH.sprites).forEach(f => { new Image().src = asset(f); });
+  });
+}
+fetch('/api/cast').then(r => r.json()).then(list => { cast = list; pickChar(localStorage.getItem('vn-last-char') || list[0].id); });
+</script>
+</body>
+</html>
