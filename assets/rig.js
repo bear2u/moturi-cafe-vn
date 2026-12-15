@@ -61,7 +61,7 @@ async function create(canvas, base = '/assets/', file = 'rig.json') {
   const parts = {};
   await Promise.all(rig.parts.map(p => new Promise((ok, no) => { const im = new Image();
     im.onload = () => { const big = p.group === 'hair' || p.group === 'body';
-      parts[p.id] = { ...p, tex: texOf(im), mesh: mesh(p, big ? 14 : 4, big ? 18 : 4) }; ok(); };
+      parts[p.id] = { ...p, tex: texOf(im), mesh: mesh(p, big ? 14 : 4, p.group === 'body' ? 44 : big ? 24 : 4) }; ok(); };
     im.onerror = no; im.src = base + p.src + '?v=' + (rig.version || 0); })));
   { // soft pink blush, drawn procedurally
     const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d');
@@ -81,22 +81,22 @@ async function create(canvas, base = '/assets/', file = 'rig.json') {
   let pose = {};                         // values used by deform() for the current frame
 
   function deform(p, x, y, local) {
-    const head = p.group !== 'body';
-    if (head) {
-      if (local) { x = local.cx + (x - local.cx) * local.sx; y = local.cy + (y - local.cy) * local.sy + local.dy; }
-      const d = DEPTH[p.id] ?? DEPTH[p.group] ?? 1;
-      const [nx, ny] = rig.neck;
-      // long hair lies on the shoulders: below the neck it follows the body, not the turning head
-      const hk = LONG && p.group === 'hair' ? 1 - Math.min(1, Math.max(0, (y - ny + 30) / 170)) : 1;
-      if (p.id === 'hair_front') { const t = Math.min(1, Math.max(0, (y - HF[0]) / HF[1])); x += pose.hairF * t * t * (LONG ? 0.5 + 0.5 * hk : 1); }
-      if (p.id === 'hair_back') { const t = Math.min(1, Math.max(0, (y - HB[0]) / HB[1])); x += pose.hairB * (LONG ? 0.6 : 1) * t * t * (x > HB[2] ? 1.5 : 0.8); y += Math.abs(pose.hairB) * 0.15 * t * t; }
-      x += pose.ax * 20 * d * hk; y += pose.ay * 14 * d * hk;
-      const c = Math.cos(pose.az * hk), s = Math.sin(pose.az * hk), dx = x - nx, dy = y - ny;
-      x = nx + dx * c - dy * s; y = ny + dx * s + dy * c - pose.breath * 2.6;
-    } else {
-      const k = Math.min(1, Math.max(0, (1050 - y) / 650)); y -= pose.breath * 2.6 * k;
-      if (y < NECKY) { const n = Math.min(1, (NECKY - y) / 80); x += pose.ax * 9 * n + Math.sin(pose.az) * -40 * n * n; }   // the neck follows the head a little
+    const head = p.group !== 'body', [nx, ny] = rig.neck, y0 = y;
+    if (local) { x = local.cx + (x - local.cx) * local.sx; y = local.cy + (y - local.cy) * local.sy + local.dy; }
+    // How much of the head's motion a point takes, by its height: all of it above the chin, none below the collar, and a smooth
+    // bend through the neck in between. Head and body layers use the same curve, so the chin and the neck never come apart.
+    // Long hair lying on the shoulders takes a longer curve, so it hangs from the head and settles on the body.
+    const top = ny - 10, end = p.group === 'hair' && LONG ? ny + 140 : NECKY + 25;
+    const t = Math.min(1, Math.max(0, (y0 - top) / (end - top))), w = 1 - t * t * (3 - 2 * t);
+    if (p.id === 'hair_front') { const u = Math.min(1, Math.max(0, (y0 - HF[0]) / HF[1])); x += pose.hairF * u * u * (LONG ? 0.5 + 0.5 * w : 1); }
+    if (p.id === 'hair_back') { const u = Math.min(1, Math.max(0, (y0 - HB[0]) / HB[1])); x += pose.hairB * (LONG ? 0.6 : 1) * u * u * (x > HB[2] ? 1.5 : 0.8); y += Math.abs(pose.hairB) * 0.15 * u * u; }
+    if (w > 0) {
+      const d = head ? 1 + ((DEPTH[p.id] ?? DEPTH[p.group] ?? 1) - 1) * w : 1;      // parallax of the face parts, fading out toward the neck
+      x += pose.ax * 20 * d * w; y += pose.ay * 14 * d * w;
+      const c = Math.cos(pose.az * w), s = Math.sin(pose.az * w), dx = x - nx, dy = y - ny;
+      x = nx + dx * c - dy * s; y = ny + dx * s + dy * c;
     }
+    y -= pose.breath * 2.6 * Math.min(1, Math.max(0, (1050 - y0) / 650));
     const ox = 512, oy = 1536, c = Math.cos(pose.br), s = Math.sin(pose.br), dx = (x - ox) * pose.scale, dy = (y - oy) * pose.scale;
     return [ox + dx * c - dy * s + pose.bx, oy + dx * s + dy * c + pose.by];
   }
@@ -167,7 +167,7 @@ async function create(canvas, base = '/assets/', file = 'rig.json') {
       if (parts.body && parts.body.src === def.src) return Promise.resolve();
       return new Promise((ok, no) => { const im = new Image();
         im.onload = () => { if (!alive) return ok(); const old = parts.body;
-          parts.body = { ...def, id: 'body', group: 'body', tex: texOf(im), mesh: mesh(def, 14, 18) };
+          parts.body = { ...def, id: 'body', group: 'body', tex: texOf(im), mesh: mesh(def, 14, 44) };
           if (old && old.tex) gl.deleteTexture(old.tex); ok(); };
         im.onerror = no; im.src = base + def.src + '?v=' + (rig.version || 0); });
     },
