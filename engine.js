@@ -220,6 +220,7 @@ function persona(C, { stage, affection, event, day, arc, mood, memories }) {
     '규칙:', `- ${NPC}의 성격과 말투(아래 예시)를 그대로 지킨다. 한국어 구어체로 1~2문장, 70자 안팎.`,
     `- 지문, 괄호, 따옴표, 이름표("${NPC}:") 없이 대사만 쓴다. 주인공의 말이나 행동을 대신 쓰지 않는다.`,
     `- ${SAFETY}`, '- 앞에서 한 말을 되풀이하지 않는다.',
+    '- 생각, 분석, 계획, 번호 목록, 설명은 쓰지 않는다. 첫 글자부터 바로 대사다.',
     `출력 형식: 첫 줄에 대사, 둘째 줄에 "#표정 <${Object.keys(EMOTIONS).join('|')}> #동작 <${Object.keys(MOTIONS).join('|')}>" 한 줄.`,
     '', `[${NPC} 프로필]`, general];
   if (stage) L.push('', `지금 관계: ${stage}` + (affection != null ? ` (호감도 ${affection}/100)` : ''), rules[stage] || '');
@@ -249,8 +250,16 @@ function scene(C, { history, message, day, situation, cue, eventCue, start, avoi
   L.push('', `${NPC}의 다음 대사:`);
   return L.join('\n');
 }
+// Models sometimes write a line of planning ("1. 서연은 정색해야 한다") before the line itself: skip lines like that.
+function isNote(C, x) {
+  return /^(\d+[.)]|[-*•]|\*\*)\s*/.test(x) || /(해야 한다|해야겠다|해야 함|써야|대사[는를가]|출력|형식|상황[:：]|분석)/.test(x)
+    || new RegExp(`^${C.npc}(은|는|이|가)\\s`).test(x);
+}
 function clean(C, t) {
-  let s = String(t || '').split('\n').map(x => x.trim()).find(x => x && !x.startsWith('#')) || '';
+  const lines = String(t || '').split('\n').map(x => x.trim()).filter(Boolean), tag = lines.findIndex(x => x.startsWith('#'));
+  const body = (tag >= 0 ? lines.slice(0, tag) : lines).filter(x => !x.startsWith('#'));
+  const good = body.filter(x => !isNote(C, x));
+  let s = (tag >= 0 ? good[good.length - 1] : good[0]) || '';
   s = s.replace(new RegExp(`^(${C.npc}|${USER})\\s*[:：]\\s*`), '');
   s = s.replace(/\([^()\n]{0,60}\)\s*/g, '').replace(/\([^()\n]*$/, '').replace(/#.*$/, '');
   return s.trim().replace(/^["'“”]+|["'“”]+$/g, '').trim();
@@ -332,8 +341,10 @@ async function chat(C, req, emit) {
   const cue = s.sulk && !ev ? meta.sulk_cue : null;
   const system = persona(C, { stage: game.prompt_stage, affection: game.affection, event: ev, day: x.day, arc: x.arc, mood: x.mood, memories: x.memories });
   const user = scene(C, { history: req.history, message, day: x.day, situation: x.situation, cue, eventCue, start });
-  const full = await ask({ system, user, max: 300, onText: t => emit({ text: clean(C, t) }) });
-  const final = clean(C, full);
+  let full = await ask({ system, user, max: 300, onText: t => emit({ text: clean(C, t) }) });
+  let final = clean(C, full);
+  if (!final) { full = await ask({ system, user: user + '\n(설명 없이 대사 한 줄과 #표정 줄만 쓴다.)', max: 300 }); final = clean(C, full); }   // the reply was only planning: ask once more
+  if (!final) final = '…';
   emit({ text: final, done: true, ...tags(full) });
 }
 
@@ -383,7 +394,7 @@ async function nextDay(C, req) {
   const system = persona(C, { stage: s.stage, affection: s.affection, day: x.day, arc: x.arc, mood: x.mood, memories: x.memories });
   const user = scene(C, { history: [], day: x.day, situation: x.situation, cue: cue + ` (반갑다고 "또 왔어?"라고 하지 말 것)`, start, avoid: s.openings });
   let full = '', opening = '';
-  try { full = await ask({ system, user, max: 300 }); opening = clean(C, full); } catch (e) { console.warn('opening', e); }
+  try { full = await ask({ system, user, max: 300 }); opening = clean(C, full); if (!opening) { full = await ask({ system, user: user + '\n(설명 없이 대사 한 줄과 #표정 줄만 쓴다.)', max: 300 }); opening = clean(C, full); } } catch (e) { console.warn('opening', e); }
   opening = opening || cfg.meta.fallback_opening;
   s.openings = [...s.openings, opening].slice(-4);
   const t = tags(full);
